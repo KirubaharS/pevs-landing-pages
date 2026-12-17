@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEVS landing pages staging</title>
+<meta name="claude:search" content="Staging hub for four equine veterinary landing pages in Ocala, Florida: links to each page, headline swap and tracking tests, and the list of content still needed from the client.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/lp.css">
+<style>.hub li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}.hub a{font-weight:700;font-size:19px}.hub span{color:var(--mute);font-size:15px}.hub ul{list-style:none;padding:0;margin:0 0 32px}</style>
+</head><body>
+<header class="hdr"><div class="wrap"><img class="logo" src="assets/img/pevs-logo.webp" width="200" height="203" alt="PEVS logo"><span class="name" style="max-width:none">PEVS landing pages · staging for review</span></div></header>
+<main class="sec hub"><div class="wrap" style="max-width:860px">
+<h1>Landing pages for review</h1>
+<p class="lead">Built from the PEVS Landing Page Design Framework V1, in the build order from the brief: thank-you page, Page 1, then Pages 5 and 6. Pages 2, 3, 4 and 7 are on hold until PEVS confirms those services.</p>
+<ul><li><a href="lp/thank-you/index.html">Thank-you page</a><span>Open directly to check that no conversion fires on a direct visit.</span></li><li><a href="lp/equine-vet-ocala/index.html">Page 1 · Equine Vet in Ocala (Local Vet template)</a><span>Default headline (also ?h=near).</span></li><li><a href="lp/equine-vet-ocala/index.html?h=ocala&utm_source=google&utm_medium=cpc&utm_campaign=123&utm_content=456&utm_term=equine%20hospital%20ocala&gclid=TEST-GCLID">Page 1 · swap ?h=ocala</a><span>Equine Vet and Hospital in Ocala, FL, with sample tracking values.</span></li><li><a href="lp/equine-vet-ocala/index.html?h=horse">Page 1 · swap ?h=horse</a><span>Horse Vet in Ocala, FL.</span></li><li><a href="lp/equine-vet-ocala/index.html?h=xyz">Page 1 · unknown ?h=xyz</a><span>Falls back to the default headline.</span></li><li><a href="lp/horse-lameness-vet-ocala/index.html">Page 5 · Horse Lameness Evaluation (Service template)</a><span>Need is preselected: Lameness or performance.</span></li><li><a href="lp/equine-pre-purchase-exam-ocala/index.html">Page 6 · Equine Pre-Purchase Exam (Service template)</a><span>Need is preselected: Pre-purchase exam.</span></li><li><a href="lp/horse-lameness-vet-ocala/index.html?test=fail">Error path test</a><span>Staging only: the send fails, an error shows and the page does not redirect.</span></li></ul>
+<h2>How to test a lead</h2>
+<ol class="steps">
+<li><h3>Open a page with tracking values</h3><p>Use the “swap ?h=ocala” link above. The hidden form fields pick up gclid, gbraid, wbraid, the UTM values, the ad group ID (from utm_content) and the landing page.</p></li>
+<li><h3>Submit the form</h3><p>In staging nothing is sent. The page goes to the thank-you page, which shows the transaction ID that the conversion would carry.</p></li>
+<li><h3>Refresh the thank-you page</h3><p>The note changes to “No conversion”: a refresh or direct visit is never counted.</p></li>
+</ol>
+<h2 style="margin-top:40px">Still needed from PEVS</h2>
+<p>Everything in a yellow box on the pages: Google rating and review count, vet photos and credentials, which vet leads lameness and pre-purchase work, service area by town, after-hours policy, callback time, payment methods, exam times and fees, in-house imaging, how PPE results are reported, and permission to quote each reviewer.</p>
+</div></main>
+</body></html>
