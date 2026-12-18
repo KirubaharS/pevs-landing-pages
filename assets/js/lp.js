@@ -164,6 +164,19 @@
     ty.setAttribute('data-converted', fresh ? 'yes' : 'no');
   }
 
+  /* ---------- Mobile call bar: hidden while the hero buttons are on screen
+     and while the visitor is typing (so it never covers a field) ---------- */
+  var bar = document.querySelector('.callbar'), heroActs = document.querySelector('.hero .actions');
+  if (bar) {
+    var heroIn = false, typing = false;
+    var upd = function () { bar.classList.toggle('off', heroIn || typing); };
+    if (heroActs && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { heroIn = es[0].isIntersecting; upd(); }).observe(heroActs);
+    }
+    document.addEventListener('focusin', function (e) { if (e.target.matches('input,select,textarea')) { typing = true; upd(); } });
+    document.addEventListener('focusout', function (e) { if (e.target.matches('input,select,textarea')) { typing = false; setTimeout(upd, 50); } });
+  }
+
   /* ---------- Staging banner ---------- */
   var stg = document.getElementById('stg');
   if (stg && (STAGING || !LIVE_TAG)) stg.hidden = false;
